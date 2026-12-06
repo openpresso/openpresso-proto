@@ -4,6 +4,8 @@ package openpressod;
 
 import "google/protobuf/timestamp.proto";
 
+import "openpresso_proto/sort_direction.proto";
+
 message ActiveBrewProfile {
     oneof data {
         BrewProfile profile = 1;
@@ -31,17 +33,20 @@ message BrewProfile {
 }
 
 message FindBrewProfiles {
-    uint64 offset = 1;
+    string cursor = 1;
     uint64 limit = 2;
-    optional google.protobuf.Timestamp minCreated = 3;
-    optional google.protobuf.Timestamp maxCreated = 4;
-    optional google.protobuf.Timestamp minModified = 5;
-    optional google.protobuf.Timestamp maxModified = 6;
-    optional string namePattern = 7;
+    BrewProfileSortField sortField = 3;
+    SortDirection sortDirection = 4;
+    optional google.protobuf.Timestamp minCreated = 5;
+    optional google.protobuf.Timestamp maxCreated = 6;
+    optional google.protobuf.Timestamp minModified = 7;
+    optional google.protobuf.Timestamp maxModified = 8;
+    optional string namePattern = 9;
 }
 
 message BrewProfilesSearchResult {
-    repeated PersistentBrewProfile profiles = 1;
+    string nextPageCursor = 1;
+    repeated PersistentBrewProfile profiles = 2;
 }
 
 message PersistentBrewProfile {
@@ -84,4 +89,11 @@ enum BrewStepTargetType {
     BrewStepTargetType_UNSPECIFIED = 0;
     BrewStepTargetType_Pressure = 1;
     BrewStepTargetType_FlowRate = 2;
+}
+
+enum BrewProfileSortField {
+    BrewProfileSortField_UNSPECIFIED = 0;
+    BrewProfileSortField_DateCreated = 1;
+    BrewProfileSortField_DateModified = 2;
+    BrewProfileSortField_ProfileName = 3;
 }

@@ -1,0 +1,9 @@
+syntax = "proto3";
+
+package openpressod;
+
+enum SortDirection {
+    SortDirection_UNSPECIFIED = 0;
+    SortDirection_Ascending = 1;
+    SortDirection_Descending = 2;
+}

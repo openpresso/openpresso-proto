@@ -2,6 +2,8 @@ syntax = "proto3";
 
 package openpressod;
 
+import "google/protobuf/empty.proto";
+
 import "openpresso_proto/brew_profile.proto";
 import "openpresso_proto/machine_state.proto";
 import "openpresso_proto/user_settings.proto";
@@ -15,5 +17,7 @@ message Event {
         ActiveBrewProfile brewProfile = 5;
         BrewState brewState = 6;
         HeaterState heaterState = 7;
+        google.protobuf.Empty persistentProfilesChanged = 8;
+        google.protobuf.Empty brewHistoryChanged = 9;
     }
 }

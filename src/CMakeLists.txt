@@ -1,5 +1,6 @@
 add_library(openpresso_proto STATIC
   openpresso_proto/persistent_id.proto
+  openpresso_proto/sort_direction.proto
   openpresso_proto/openpresso.proto
   openpresso_proto/brew_profile.proto
   openpresso_proto/brew_history.proto
