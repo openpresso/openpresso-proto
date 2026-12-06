@@ -30,7 +30,7 @@ service OpenpressoDaemon {
     rpc setPowerState(PowerState) returns (google.protobuf.Empty);
     rpc getPowerState(google.protobuf.Empty) returns (PowerState);
 
-    rpc startBrew(google.protobuf.Empty) returns (google.protobuf.Empty);
+    rpc startBrew(BrewStart) returns (google.protobuf.Empty);
     rpc stopBrew(google.protobuf.Empty) returns (google.protobuf.Empty);
     rpc getBrewState(google.protobuf.Empty) returns (BrewState);
 
