@@ -6,10 +6,6 @@ message PowerState {
     bool value = 1;
 }
 
-message BrewStart {
-    bool flushMode = 1;
-}
-
 message BrewState {
     BrewStatus status = 1;
     optional uint64 brewId = 2;
