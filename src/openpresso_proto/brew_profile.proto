@@ -46,7 +46,8 @@ message FindBrewProfiles {
 
 message BrewProfilesSearchResult {
     string nextPageCursor = 1;
-    repeated PersistentBrewProfile profiles = 2;
+    uint64 generation = 2;
+    repeated PersistentBrewProfile profiles = 3;
 }
 
 message PersistentBrewProfile {
