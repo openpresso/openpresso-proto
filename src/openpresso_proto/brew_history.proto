@@ -4,7 +4,6 @@ package openpressod;
 
 import "google/protobuf/duration.proto";
 import "google/protobuf/timestamp.proto";
-import "google/protobuf/empty.proto";
 
 import "openpresso_proto/brew_profile.proto";
 import "openpresso_proto/sort_direction.proto";
@@ -24,7 +23,8 @@ message FindBrewHistory {
 
 message BrewHistorySearchResult {
     string nextPageCursor = 1;
-    repeated BrewHistoryEntry entries = 2;
+    uint64 generation = 2;
+    repeated BrewHistoryEntry entries = 3;
 }
 
 message BrewHistoryEntry {
@@ -40,7 +40,7 @@ message BrewHistoryStream {
     oneof data {
         BrewHistoryStart brewHistoryStart = 1;
         BrewHistoryEntrySample sample = 2;
-        google.protobuf.Empty brewHistoryStop = 3;
+        BrewHistoryStop brewHistoryStop = 3;
     }
 }
 
@@ -50,11 +50,19 @@ message BrewHistoryStart {
     BrewProfile profile = 3;
 }
 
+message BrewHistoryStop {
+    uint64 generation = 1;
+}
+
 message BrewHistoryEntrySample {
     uint32 pressure = 1;
     int32 weight = 2;
     int32 flowRate = 3;
     uint32 stepIndex = 4;
+}
+
+message BrewHistoryChange {
+    uint64 generation = 1;
 }
 
 enum BrewHistorySortField {
