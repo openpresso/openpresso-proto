@@ -5,3 +5,7 @@ package openpressod;
 message PersistentId {
     uint64 id = 1;
 }
+
+message PersistentIdList {
+    repeated uint64 id = 1;
+}

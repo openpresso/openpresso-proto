@@ -4,11 +4,6 @@ package openpressod;
 
 import "google/protobuf/duration.proto";
 
-message MetricsRequest {
-    google.protobuf.Duration updateRate = 1;
-    PidSource pidSource = 2;
-}
-
 message Metrics {
     int32 temperature = 1;
     uint32 pressure = 2;
@@ -24,11 +19,4 @@ message PidMetrics {
     float i = 3;
     float f = 4;
     float sum = 5;
-}
-
-enum PidSource {
-    PidSource_UNSPECIFIED = 0;
-    PidSource_BrewTemperatureController = 1;
-    PidSource_SteamPreheatTemperatureController = 2;
-    PidSource_SteamActiveTemperatureController = 3;
 }
