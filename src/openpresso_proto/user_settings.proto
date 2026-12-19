@@ -4,4 +4,5 @@ package openpressod;
 
 message UserSettings {
     int32 steamTemperature = 1;
+    uint32 flushPressure = 2;
 }

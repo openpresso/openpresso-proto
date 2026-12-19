@@ -21,7 +21,7 @@ service OpenpressoDaemon {
     rpc getPersistentBrewProfile(PersistentId) returns (PersistentBrewProfile);
     rpc addPersistentBrewProfile(BrewProfile) returns (PersistentId);
     rpc updatePersistentBrewProfile(UpdatePersistentProfile) returns (google.protobuf.Empty);
-    rpc deletePersistentBrewProfile(PersistentId) returns (google.protobuf.Empty);
+    rpc deletePersistentBrewProfiles(PersistentIdList) returns (google.protobuf.Empty);
     rpc findPersistentBrewProfiles(FindBrewProfiles) returns (BrewProfilesSearchResult);
 
     rpc getUserSettings(google.protobuf.Empty) returns (UserSettings);
@@ -31,16 +31,17 @@ service OpenpressoDaemon {
     rpc getPowerState(google.protobuf.Empty) returns (PowerState);
 
     rpc startBrew(google.protobuf.Empty) returns (google.protobuf.Empty);
-    rpc stopBrew(google.protobuf.Empty) returns (google.protobuf.Empty);
+    rpc startFlush(google.protobuf.Empty) returns (google.protobuf.Empty);
+    rpc stop(google.protobuf.Empty) returns (google.protobuf.Empty);
     rpc getBrewState(google.protobuf.Empty) returns (BrewState);
 
     rpc setSteamModeState(SteamModeState) returns (google.protobuf.Empty);
     rpc getSteamModeState(google.protobuf.Empty) returns (SteamModeState);
 
     rpc events(google.protobuf.Empty) returns (stream Event);
-    rpc metrics(MetricsRequest) returns (stream Metrics);
+    rpc metrics(google.protobuf.Empty) returns (stream Metrics);
 
     rpc findBrewHistory(FindBrewHistory) returns (BrewHistorySearchResult);
     rpc getBrewHistoryEntry(PersistentId) returns (stream BrewHistoryStream);
-    rpc removeBrewHistoryEntry(PersistentId) returns (google.protobuf.Empty);
+    rpc removeBrewHistoryEntries(PersistentIdList) returns (google.protobuf.Empty);
 }
